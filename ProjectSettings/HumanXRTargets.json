@@ -1,0 +1,56 @@
+{
+    "current": "MetaQuest",
+    "targets": [
+        {
+            "target": "MetaQuest",
+            "enabledFeatures": [
+                "com.unity.openxr.feature.input.oculustouch",
+                "com.meta.openxr.feature.subsampledLayout",
+                "com.meta.openxr.feature.metaxr",
+                "com.meta.openxr.feature.input.oculustouch.proximity",
+                "com.meta.openxr.feature.foveation",
+                "com.meta.openxr.feature.spacewarp"
+            ],
+            "enabledFeatureSets": [
+                "com.meta.openxr.featureset.metaxr"
+            ],
+            "metaPromptDeclined": false,
+            "architectures": 2,
+            "defaultGraphicsApis": false,
+            "graphicsApis": [
+                21,
+                11
+            ],
+            "minSdk": 32,
+            "textureFormats": [
+                3
+            ],
+            "targetDevices": 0,
+            "scene": "Assets/HumanXR/Scenes/AnatomyMR.unity"
+        },
+        {
+            "target": "MagicLeap2",
+            "enabledFeatures": [
+                "com.magicleap.openxr.feature.rendering_extensions",
+                "com.magicleap.openxr.feature.ml2",
+                "com.magicleap.openxr.feature.input.ml2controllerprofile",
+                "com.magicleap.openxr.feature.reference_spaces"
+            ],
+            "enabledFeatureSets": [
+                "com.magicleap.openxr.featuregroup"
+            ],
+            "metaPromptDeclined": true,
+            "architectures": 8,
+            "defaultGraphicsApis": false,
+            "graphicsApis": [
+                21
+            ],
+            "minSdk": 29,
+            "textureFormats": [
+                5
+            ],
+            "targetDevices": 0,
+            "scene": "Assets/HumanXR/Scenes/AnatomyMR_ML2.unity"
+        }
+    ]
+}

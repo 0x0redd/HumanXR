@@ -1,0 +1,26 @@
+{
+    "name": "HumanXR.MagicLeap",
+    "rootNamespace": "HumanXR",
+    "references": [
+        "HumanXR.Runtime",
+        "MagicLeap.SDK",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HUMANXR_MAGICLEAP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.magicleap.unitysdk",
+            "expression": "",
+            "define": "HUMANXR_MAGICLEAP"
+        }
+    ],
+    "noEngineReferences": false
+}

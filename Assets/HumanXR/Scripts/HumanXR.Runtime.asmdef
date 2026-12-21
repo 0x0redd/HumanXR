@@ -1,0 +1,17 @@
+{
+    "name": "HumanXR.Runtime",
+    "rootNamespace": "HumanXR",
+    "references": [
+        "Unity.InferenceEngine",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

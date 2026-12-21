@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\definecolor{hxblue}{HTML}{1F4E79}
+\definecolor{hxlight}{HTML}{EAF2F8}
+\definecolor{hxgreen}{HTML}{1E6B45}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{hxblue}{HumanXR --- Rapport d'évaluation}}
+\fancyhead[R]{\small\textcolor{hxblue}{Réalité mixte et modèles d'IA compacts}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist[itemize]{itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont={bf,color=hxblue}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\ok}{\textcolor{hxgreen}{\textbf{Réalisé}}}
+
+\begin{document}
+\pagenumbering{roman}
+
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\centering
+\vspace*{0.6cm}
+{\color{hxblue}\rule{\textwidth}{1.2pt}}
+
+\vspace{0.8cm}
+{\Huge\bfseries\color{hxblue} HumanXR}\\[0.35cm]
+{\Large Anatomie humaine en réalité mixte}\\[0.5cm]
+{\large Rapport d'évaluation du travail réalisé et vision du projet}\\[0.3cm]
+{\large\itshape Visualisation de l'anatomie et des muscles, modèle de pose compact et passthrough}\\
+\vspace{0.4cm}
+{\color{hxblue}\rule{\textwidth}{1.2pt}}
+
+\vspace{0.8cm}
+\includegraphics[width=0.62\textwidth]{images/headset_overlay.jpg}
+
+\vspace{0.4cm}
+{\small Prototype exécuté sur Meta Quest 3S : le squelette suit la posture de la personne sélectionnée.}
+
+\vspace{0.8cm}
+\begin{tabular}{ll}
+\textbf{Projet} & HumanXR Anatomy, application Unity pour réalité mixte \\
+\textbf{Plateformes} & Meta Quest 3 / 3S ; support Magic Leap 2 dans le même projet \\
+\textbf{Document de référence} & Cahier des charges HumanXR, version 1.0, 19 décembre 2026 \\
+\textbf{Date du rapport} & 21 décembre 2026 \\
+\textbf{Nature} & Visualisation pédagogique, sans imagerie médicale ni diagnostic \\
+\end{tabular}
+\vspace{0.8cm}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\section{Objet du rapport}
+
+Ce rapport évalue le travail accompli sur HumanXR et présente la suite envisagée. L'application superpose, en réalité mixte, un corps anatomique tridimensionnel (squelette, muscles, organes et encéphale) sur une personne réelle vue à travers le casque. Le corps virtuel suit les mouvements de cette personne.
+
+L'évaluation s'appuie sur le cahier des charges du 19 décembre 2026, sur le code du projet et sur les captures réalisées dans le casque. Le fil conducteur est l'usage de \textbf{modèles d'intelligence artificielle compacts, exécutés localement dans un environnement de réalité virtuelle ou mixte}. Le casque dispose d'une mémoire, d'une puissance de calcul et d'un budget thermique limités, et il doit en même temps afficher deux images stéréoscopiques à la fréquence de rafraîchissement de l'écran. Un modèle de vision ne peut donc y fonctionner en temps réel que s'il est petit.
+
+Deux évolutions sont décrites en fin de rapport :
+\begin{itemize}
+  \item le \textbf{zoom sur chaque partie du corps séparément}, rendu possible par le fait que le modèle anatomique complet est déjà découpé en structures nommées ;
+  \item l'ajout futur d'un \textbf{modèle de vision-langage compact}, choisi parmi des modèles assez petits pour tenir dans la mémoire du casque.
+\end{itemize}
+
+\section{Contexte et objectif}
+
+L'enseignement de l'anatomie repose souvent sur des planches, des modèles en plastique ou des applications 3D sur écran. L'anatomie y est montrée à l'écart du corps vivant, et l'apprenant doit relier lui-même la structure étudiée au mouvement d'une personne.
+
+Le Meta Quest 3S affiche le monde réel en couleur par le \emph{passthrough}. Depuis Horizon OS v74, la Passthrough Camera API donne aux applications l'accès aux images des caméras frontales. HumanXR utilise ces images pour détecter une personne placée devant le porteur du casque et pour aligner le modèle anatomique sur son corps.
+
+L'objectif réalisé est une application qui :
+\begin{itemize}
+  \item détecte les personnes présentes devant le porteur ;
+  \item affiche un bouton flottant au-dessus de chaque personne, afin de choisir sur qui afficher l'anatomie ;
+  \item superpose sur la personne choisie un corps anatomique 3D (os, muscles, organes) qui reproduit ses mouvements ;
+  \item permet de sélectionner une structure pour lire son nom anatomique, et de voir les muscles associés à un mouvement.
+\end{itemize}
+
+Le public visé comprend les étudiants en médecine, en kinésithérapie et en STAPS, les enseignants qui font une démonstration en salle, et, à titre exploratoire, les coachs sportifs qui observent les angles du coude et du genou.
+
+\section{Ce qui a été réalisé}
+
+\subsection{Bilan des exigences fonctionnelles}
+
+Le cahier des charges définit quatorze exigences fonctionnelles. Leur état est repris ci-dessous.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X l l}
+\toprule
+\textbf{ID} & \textbf{Exigence} & \textbf{Priorité} & \textbf{État} \\
+\midrule
+F1 & Détecter les personnes dans l'image caméra (17 points clés COCO par personne) & Essentielle & \ok \\
+F2 & Suivre chaque personne avec un identifiant stable entre les images & Essentielle & \ok \\
+F3 & Afficher un bouton 3D au-dessus de chaque personne, orienté vers l'utilisateur & Essentielle & \ok \\
+F4 & Choisir, masquer ou changer la personne cible par le bouton, sans sélection automatique & Essentielle & \ok \\
+F5 & Reconstruire la posture 3D de la personne choisie & Essentielle & \ok \\
+F6 & Afficher un corps anatomique réaliste aligné sur la personne et animé par ses mouvements & Essentielle & \ok \\
+F7 & Modes Squelette, Muscles, Organes, Combiné et Mouvement & Importante & \ok \\
+F8 & Sélectionner une structure et afficher son nom, son système et son identifiant FMA & Importante & \ok \\
+F9 & Mode Mouvement : muscles sollicités mis en évidence, angles du coude et du genou & Importante & \ok \\
+F10 & Calibration des proportions & Importante & \ok \\
+F11 & Mise à l'échelle automatique par le contact des pieds avec le sol & Souhaitable & Réalisé, à valider sur casque \\
+F12 & Parties non observées affichées en transparence, jamais présentées comme certaines & Essentielle & \ok \\
+F13 & Journal CSV de suivi, valeurs numériques uniquement & Souhaitable & \ok \\
+F14 & Vue de débogage (image caméra et points clés), masquée par défaut & Souhaitable & \ok \\
+\bottomrule
+\end{tabularx}
+\caption{État des exigences fonctionnelles du cahier des charges.}
+\end{table}
+
+Les cinq premières phases du planning sont terminées : MVP de pose, calibration et suivi, anatomie réaliste, gestion de plusieurs personnes, et correction de l'échelle par le contact au sol. La sixième phase, l'évaluation chiffrée sur casque (fréquence d'images, latence, essais avec des participants), reste à mener. Les finitions prévues, comme le filtrage des fausses détections et le suivi des mains, restent également à faire.
+
+\subsection{Le parcours dans le casque}
+
+Le porteur lance l'application. Un écran d'accueil explique le principe et précise que les images sont traitées sur l'appareil. Un bouton \og + show anatomy \fg{} apparaît au-dessus de chaque personne détectée et la suit. En visant ce bouton avec la manette droite, ou par pincement, le porteur fait apparaître le corps anatomique sur cette personne. Il peut ensuite changer de mode d'affichage, sélectionner une structure ou choisir une autre personne. La calibration est facultative : la personne se place à 2~m et le porteur appuie sur A.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{images/headset_selection.jpg}\hfill
+\includegraphics[width=0.48\textwidth]{images/headset_detection_panel.jpg}
+\caption{Captures du casque. À gauche : une structure sélectionnée affiche son nom, son système et son identifiant FMA. À droite : le bouton de sélection au-dessus d'une personne et la vue de débogage avec les points clés.}
+\end{figure}
+
+\subsection{Deux casques, un seul projet}
+
+Le projet prend aussi en charge le Magic Leap 2. Les deux casques fonctionnent sous Android avec OpenXR. Seuls la source d'images, les boutons et la configuration de la scène diffèrent, chacun dans son propre assemblage. L'estimation de pose, le suivi des personnes, la reconstruction 3D, l'anatomie, l'interface et les tests sont partagés. Le menu \textbf{HumanXR > Target} bascule la compilation d'un casque à l'autre.
+
+\section{Visualisation de l'anatomie et des muscles}
+
+\subsection{Le modèle anatomique BodyParts3D}
+
+L'anatomie provient de BodyParts3D 4.0, publié par le Database Center for Life Science sous licence CC BY 4.0. Cette ressource a été retenue parce qu'elle fournit des noms anatomiques, des identifiants FMA et une licence claire, à l'échelle réelle. Un autre squelette disponible, en haute résolution, a été écarté : sa licence était inconnue, il ne contenait que le squelette et pesait 91~Mo, trop lourd pour le Quest.
+
+La source contient \textbf{2\,234 maillages nommés}, répartis en 15 systèmes. La hiérarchie combinée contient 3\,432 concepts FMA nommés. Ces maillages sont statiques et n'étaient pas animés. Le script \texttt{build\_anatomy\_rig.py} les prépare hors ligne :
+\begin{enumerate}
+  \item conversion vers les axes de Unity et simplification de chaque structure nommée ;
+  \item calcul des centres articulaires à partir des os réels (tête humérale, tête fémorale, coude, poignet, genou, etc.) ;
+  \item attribution de chaque sommet à un rig de \textbf{19 os}, qui correspond aux 17 points clés COCO, complétés par un os de clavicule et d'omoplate de chaque côté ;
+  \item écriture des couches préparées et du fichier de rig.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrl}
+\toprule
+\textbf{Couche} & \textbf{Structures} & \textbf{Sommets} & \textbf{Triangles} & \textbf{Attribution aux os} \\
+\midrule
+Squelette & 296 & 27\,564 & 54\,268 & Rigide, un os du rig par structure \\
+Muscles & 402 & 46\,549 & 91\,492 & Surface osseuse la plus proche, puis lissage \\
+Organes & 249 & 25\,728 & 51\,490 & Limité au tronc \\
+Système nerveux & 139 & 10\,753 & 20\,904 & Tête \\
+Peau & 5 & 5\,259 & 10\,858 & Préparée, masquée par défaut \\
+\midrule
+\textbf{Total} & \textbf{1\,091} & \textbf{115\,853} & \textbf{229\,012} & \\
+\bottomrule
+\end{tabular}
+\caption{Couches anatomiques préparées pour le casque.}
+\end{table}
+
+Le budget fixé dans le cahier des charges est d'environ 230\,000 triangles au total. Les couches préparées restent dans ce budget.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=6.2cm]{images/layer_skeleton.png}\hfill
+\includegraphics[height=6.2cm]{images/layer_muscles.png}\hfill
+\includegraphics[height=6.2cm]{images/layer_skin.png}
+\caption{Couches préparées en position de référence : squelette (296 structures), muscles (402 structures) et peau.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=5.6cm]{images/layer_organs.png}\hfill
+\includegraphics[height=5.6cm]{images/layer_nervous.png}\hfill
+\includegraphics[height=5.6cm]{images/rig_bones.png}
+\caption{Organes (249) placés dans le squelette, encéphale (139 structures) et rig de 19 os calculé à partir des os réels.}
+\end{figure}
+
+\subsection{Les muscles}
+
+La couche musculaire compte \textbf{402 structures} distinctes, soit environ 91\,500 triangles. Chaque muscle reste une structure nommée, ce qui permet de l'identifier et de le sélectionner.
+
+Pour que les muscles suivent le mouvement sans se déformer de façon incorrecte, chaque sommet est rattaché à la \textbf{surface osseuse la plus proche}, parmi les os voisins, puis les poids sont lissés. Un muscle repose sur le squelette : ce critère évite, par exemple, qu'un muscle de la main soit lié à la cuisse. La ceinture scapulaire suit un tiers de l'élévation du bras, selon le rythme scapulo-huméral, afin que le deltoïde et le grand pectoral ne se déchirent pas lorsque le bras se lève.
+
+Le mode \textbf{Mouvement} fait briller les muscles qui croisent une articulation en mouvement, avec une intensité proportionnelle à la vitesse de cette articulation. Les angles du coude et du genou sont affichés. Cette mise en évidence est déduite du mouvement articulaire. Elle ne mesure pas l'activité musculaire réelle, puisqu'il n'y a pas d'électromyographie.
+
+\subsection{Modes d'affichage et sélection}
+
+Cinq modes sont disponibles : Squelette, Muscles, Organes avec l'encéphale, Combiné, et Mouvement. Un shader URP dédié, \texttt{HumanXR/AnatomySkinned}, applique une pré-passe de profondeur, de sorte qu'une seule surface translucide est visible au lieu de toutes les faces internes. Une texture d'état par couche indique, pour chaque structure, si elle est sélectionnée, si elle est active en mode Mouvement et si elle est visible. Le shader est compatible avec le rendu stéréo instancié du Quest.
+
+La sélection d'une structure affiche son nom anatomique, son système et son identifiant FMA. La capture du casque montre par exemple \og Left major alar cartilage \fg{}, \og Skeletal system \fg{}, FMA59506. Cette identification structure par structure est la base du zoom individuel prévu pour la suite.
+
+\subsection{Animation à partir de la posture}
+
+Au moment de l'exécution, le bassin et le thorax prennent leur position et leur orientation à partir des hanches et des épaules, et sont mis à l'échelle selon les largeurs et la longueur de tronc estimées. Chaque os de membre reste attaché à l'articulation de son parent et s'oriente vers le point clé observé. Le corps reste ainsi connecté même lorsque les points clés sont bruités. Les pieds restent à l'horizontale et suivent l'orientation du tibia. Un membre non observé garde sa pose de repos par rapport à son parent et apparaît en transparence.
+
+\section{Le modèle de pose compact YOLO et le passthrough}
+
+\subsection{Pourquoi un modèle compact dans le casque}
+
+Le Quest 3S ne possède pas le capteur de profondeur dédié du Quest 3, et il ne fournit pas de squelette complet pour une \emph{autre} personne placée devant le porteur. La posture doit donc être estimée par vision par ordinateur, à partir des images de la caméra.
+
+Cette estimation s'exécute sur le casque, en même temps que le rendu stéréoscopique de la scène anatomique et l'affichage du passthrough. Les exigences non fonctionnelles demandent un rendu à 72~Hz au minimum, une estimation de pose d'au moins 15~Hz et une latence entre la capture et l'affichage inférieure à 150~ms. Un grand modèle de vision occuperait trop de mémoire et trop de temps de calcul pour respecter ces limites. Le choix s'est donc porté sur la variante la plus légère de la famille YOLO11-pose.
+
+\subsection{YOLO11n-pose}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Caractéristique} & \textbf{Valeur dans HumanXR} \\
+\midrule
+Modèle & Ultralytics YOLO11n-pose, variante \og nano \fg{} \\
+Paramètres & environ 2,87 millions (2\,866\,468) \\
+Fichier ONNX exporté & \texttt{yolo11n-pose-320.onnx}, environ 11,7~Mo \\
+Format & ONNX, opset 15, forme d'entrée fixe \\
+Entrée & $320 \times 320$ pixels, après mise au format avec bandes (letterbox) sur le GPU \\
+Sortie & $1 \times 56 \times 2\,100$ : boîte, score et 17 points clés COCO avec leur confiance \\
+Suppression des doublons & faite en C\#, pour une seule personne cible, sans NMS intégré au modèle \\
+Moteur d'inférence & Unity Inference Engine 2.6.1, backend GPU Compute, lecture asynchrone \\
+Lieu d'exécution & sur le casque, sans envoi des images vers un serveur \\
+Licence & AGPL-3.0, compatible avec un usage pédagogique \\
+\bottomrule
+\end{tabularx}
+\caption{Le modèle de pose compact utilisé par HumanXR.}
+\end{table}
+
+Le suffixe \og n \fg{} désigne la plus petite taille de YOLO11. Avec moins de 3 millions de paramètres, le réseau détecte les personnes et estime leurs 17 points clés dans la même passe. L'entrée de $320 \times 320$ est un compromis entre la précision des points clés et le coût de l'inférence sur le processeur graphique du casque. Le script d'export permet aussi une entrée de 256, 416 ou 640 pixels, et la variante plus précise \texttt{yolo11s-pose}, afin de comparer ces réglages sur l'appareil.
+
+Le décodeur accepte la disposition de sortie brute de YOLOv8 et YOLO11, ainsi que la disposition de bout en bout sans NMS. Les points clés sont filtrés selon leur confiance, puis lissés dans l'espace du monde par un filtre One Euro pondéré par cette confiance.
+
+\subsection{Le passthrough et l'accès à la caméra}
+
+Le passthrough affiche la pièce réelle en couleur. La couche de passthrough est placée sous le rendu virtuel, et la caméra de la scène efface son arrière-plan avec une couleur transparente, pour que l'image réelle reste visible autour de l'anatomie.
+
+Les images analysées viennent de la \textbf{Passthrough Camera API}, par le composant \texttt{Passthrough\-Camera\-Access} du Meta MR Utility Kit. La résolution demandée est de $1280 \times 960$. La permission \texttt{horizonos.permission.HEADSET\_\-CAMERA} est demandée une seule fois, au démarrage, par \texttt{OVRManager}. La configuration du projet active le passthrough comme fonction requise ainsi que l'accès à la caméra de passthrough. Le cahier des charges indique que le Quest 3S sous Horizon OS v210 prend en charge cette API, y compris le mode $1280 \times 960$.
+
+Chaque image est associée à la pose de la caméra au moment de sa capture. Les points clés 2D peuvent ainsi être replacés dans l'espace de la pièce, même si la tête du porteur bouge entre la capture et l'affichage.
+
+\subsection{Chaîne de traitement}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/pipeline.png}
+\caption{Chaîne de traitement temps réel, de l'image de la caméra du casque au rendu anatomique.}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Caméra du casque.} Image de la Passthrough Camera API, avec la pose de la caméra à la capture.
+  \item \textbf{Détection de pose.} YOLO11n-pose, exécuté par Unity Inference Engine, produit les personnes et leurs 17 points clés.
+  \item \textbf{Suivi des personnes.} Chaque personne garde un identifiant stable. Un bouton est placé au-dessus de chaque tête. La personne cible est celle que le porteur a choisie.
+  \item \textbf{Reconstruction 3D.} Les rayons des points clés sont coupés par un plan vertical situé à 1~m. La distance est le rapport entre une longueur métrique et la longueur observée sur ce plan, pour la largeur des épaules, la largeur des hanches et la longueur du tronc. Lorsque les pieds sont visibles, le rayon de la cheville coupe le sol connu du casque et donne la distance sans hypothèse de taille. Chaque coude, poignet, genou et cheville est placé sur son rayon, à la longueur d'os calibrée depuis son parent.
+  \item \textbf{Rig et lissage.} Le rig de 19 os est orienté par la posture reconstruite, et le filtre One Euro réduit le tremblement.
+  \item \textbf{Rendu en réalité mixte.} Squelette, muscles et organes de BodyParts3D sont affichés sur la personne, devant le passthrough.
+\end{enumerate}
+
+Tout le traitement est local. Les images ne sont ni enregistrées ni transmises. Le journal CSV ne contient que des valeurs numériques.
+
+\section{Résultats et évaluation}
+
+\subsection{Vérifications}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Vérification} & \textbf{Résultat} \\
+\midrule
+Tests unitaires dans l'éditeur Unity & 9 sur 9 réussis \\
+Chargement des 5 couches anatomiques & Correct dans l'éditeur et sur le casque \\
+Shader pour Android et Vulkan & Compilé sans erreur \\
+Rendu d'une pose synthétique (bras levé, coude fléchi, genou levé) & Corps cohérent, sans déchirure après corrections \\
+Exécution sur Quest 3S & Aucune erreur dans le journal ; sélection d'une personne et d'une structure fonctionnelle \\
+Fréquence d'images et latence sur casque & Affichées dans l'interface ; mesure formelle encore à faire \\
+\bottomrule
+\end{tabularx}
+\caption{Résultats de vérification relevés dans le cahier des charges.}
+\end{table}
+
+Le prototype a été compilé et exécuté sur un Meta Quest 3S sous Horizon OS v210. Lors de cet essai, sans calibration, la distance était estimée à partir d'une largeur d'épaules moyenne. La personne étant plus large que cette moyenne, le corps virtuel apparaissait un peu trop grand et trop proche. La correction par le contact des pieds avec le sol a ensuite été ajoutée et vérifiée sur des données synthétiques. Elle doit encore être validée sur le casque.
+
+\subsection{Appréciation du travail}
+
+Le résultat principal est atteint : une personne réelle, vue en passthrough, peut recevoir une superposition anatomique qui suit ses mouvements, avec un squelette, des muscles et des organes issus d'un modèle anatomique de référence. La sélection explicite de la personne évite que l'anatomie passe d'une personne à l'autre sans demande. La sélection d'une structure relie la forme visible à son nom et à son identifiant FMA.
+
+La contribution technique la plus importante pour un casque autonome est l'exécution locale d'un modèle de pose compact. YOLO11n-pose tient dans environ 11,7~Mo de fichier, avec moins de 3 millions de paramètres, et alimente toute la chaîne d'animation. Cette compacité laisse de la mémoire et du temps de calcul au rendu des quelque 229\,000 triangles de l'anatomie.
+
+\subsection{Limites}
+
+\begin{itemize}
+  \item La profondeur vient d'une seule caméra et des proportions du corps. L'erreur d'échelle suit l'erreur sur ces proportions.
+  \item Le tronc est modélisé comme plan, donc sa torsion autour de l'axe vertical n'est pas retrouvée.
+  \item Un membre peut basculer entre la solution avant et la solution arrière lorsque les points clés sont bruités ou le mouvement très rapide.
+  \item Les 17 points COCO ne décrivent ni les doigts, ni les pieds, ni la torsion du rachis. Les mains et les pieds suivent le segment auquel ils sont attachés.
+  \item L'anatomie est celle d'un homme adulte de référence, mise à l'échelle. Elle ne reproduit pas l'intérieur du corps de la personne observée.
+  \item Une affiche ou un écran montrant une personne peut produire une fausse détection et un bouton.
+  \item La superposition est en retard sur le mouvement réel d'environ un cycle d'inférence, auquel s'ajoute le filtrage.
+  \item La licence AGPL-3.0 de YOLO impose des contraintes en cas de diffusion commerciale.
+\end{itemize}
+
+L'application est une visualisation pédagogique. Elle ne constitue ni une imagerie médicale ni un outil de diagnostic.
+
+\section{Vision : zoom sur chaque partie du corps}
+
+\subsection{Un corps complet déjà découpé en parties}
+
+Le modèle anatomique couvre le corps entier, et il est constitué de structures séparées : 296 pour le squelette, 402 pour les muscles, 249 pour les organes, 139 pour le système nerveux et 5 pour la peau. Chaque structure conserve le nom BodyParts3D et l'identifiant FMA de son concept. La sélection actuelle utilise déjà cette séparation pour afficher le nom d'une structure pointée.
+
+La prochaine étape consiste à permettre de \textbf{zoomer sur chaque partie du corps individuellement}. L'utilisateur pourra isoler un os, un muscle, un organe ou une région, par exemple l'épaule, le genou, le cœur ou un groupe musculaire, et l'examiner de près, séparé du reste du corps ou mis en avant dans son contexte.
+
+\subsection{Fonctionnement envisagé}
+
+\begin{itemize}
+  \item \textbf{Sélection.} Le porteur pointe une structure avec la manette, comme aujourd'hui, ou choisit une région dans une liste organisée par système.
+  \item \textbf{Isolation.} Les autres structures sont masquées ou rendues très transparentes, grâce à la texture d'état par structure déjà utilisée par le shader pour la sélection et la visibilité.
+  \item \textbf{Agrandissement.} La partie choisie est présentée agrandie devant l'utilisateur, détachée du corps, pour que ses détails soient lisibles. Elle peut être tournée avec la manette.
+  \item \textbf{Contexte.} Un mode conserve la partie agrandie reliée à sa position sur la personne, afin de montrer où elle se situe dans le corps en mouvement.
+  \item \textbf{Niveaux.} Le zoom peut porter sur une structure unique, sur un groupe, comme les muscles du bras, ou sur un système complet.
+  \item \textbf{Informations.} Le nom, le système et l'identifiant FMA restent affichés, et pourront être complétés par une courte description.
+\end{itemize}
+
+Comme les structures sont déjà des maillages distincts et nommés, cette fonction ne demande pas de nouveau modèle anatomique. Elle réutilise les données préparées et le mécanisme de sélection existant. L'agrandissement d'une seule partie réduit aussi le nombre de triangles affichés, ce qui convient au budget graphique du casque.
+
+\section{Vision : un modèle de vision compact}
+
+\subsection{Intérêt}
+
+YOLO11n-pose indique où se trouvent les articulations. Il ne décrit pas la scène et ne répond pas à une question. Un modèle de vision-langage compact pourrait, plus tard, décrire ce que voit la caméra, reconnaître des objets ou des étiquettes, et produire une réponse structurée utilisable par l'application. Dans HumanXR, il pourrait par exemple commenter la partie du corps observée pendant le zoom, ou aider l'utilisateur à formuler une question sur une structure.
+
+La contrainte reste celle du casque : le modèle doit partager la mémoire et le processeur graphique avec le rendu, le passthrough et YOLO11n-pose. Les candidats sont donc des modèles de quelques centaines de millions à environ deux milliards de paramètres, quantifiés sur 4 bits.
+
+\subsection{Modèles candidats}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm} l l >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Modèle} & \textbf{Paramètres} & \textbf{Mémoire (4 bits)} & \textbf{Usage adapté en réalité virtuelle} \\
+\midrule
+SmolVLM2-256M & 256 M & $\sim$0,5 -- 0,8 Go & Descriptions de scène très rapides, reconnaissance d'objets simple et réactions à faible latence. \\
+SmolVLM2-500M & 500 M & $\sim$0,9 -- 1,2 Go & Meilleur raisonnement spatial, lecture de panneaux et d'étiquettes, réponses à des questions visuelles. \\
+Qwen3.5-0.8B & 800 M & $\sim$1,1 -- 1,4 Go & Sortie JSON structurée, par exemple l'état exact d'objets pour déclencher une logique en réalité virtuelle. \\
+Moondream2 / SmolVLM2-2.2B & $\sim$2 Md & $\sim$1,8 -- 2,2 Go & Raisonnement visuel complexe en plusieurs étapes, envisageable seulement dans des scènes légères. \\
+\bottomrule
+\end{tabularx}
+\caption{Modèles de vision-langage compacts envisagés pour une utilisation future dans le casque.}
+\end{table}
+
+\subsection{Choix selon l'usage}
+
+\begin{itemize}
+  \item \textbf{SmolVLM2-256M} est le plus léger. Il convient à une description courte et fréquente, avec le moins d'effet sur la fluidité.
+  \item \textbf{SmolVLM2-500M} apporte un meilleur raisonnement spatial et la lecture de texte, utile pour commenter une structure anatomique affichée.
+  \item \textbf{Qwen3.5-0.8B} peut renvoyer une sortie JSON structurée. L'application peut lire directement cette sortie pour changer l'affichage, par exemple isoler la partie nommée dans la réponse.
+  \item \textbf{Moondream2} et \textbf{SmolVLM2-2.2B} permettent un raisonnement plus riche, mais leur empreinte mémoire de 1,8 à 2,2~Go les réserve aux scènes légères. Le mode Combiné de l'anatomie est déjà le plus chargé.
+\end{itemize}
+
+Pour préserver la fréquence d'affichage, ce modèle n'a pas besoin d'être exécuté sur chaque image. Il peut être appelé à la demande, lorsque l'utilisateur sélectionne une partie ou pose une question, tandis que YOLO11n-pose continue d'estimer la posture en continu. Les deux modèles restent locaux, ce qui conserve la règle de confidentialité : aucune image ne quitte le casque.
+
+Avant intégration, chaque candidat devra être mesuré sur le Quest 3S : mémoire réellement occupée, temps de réponse, et effet sur la fréquence d'images lorsque l'anatomie et l'estimation de pose fonctionnent en même temps.
+
+\section{L'IA compacte au cœur d'un environnement de réalité mixte}
+
+HumanXR montre qu'une expérience de réalité mixte peut s'appuyer sur une intelligence artificielle exécutée entièrement sur le casque, à condition que le modèle soit compact.
+
+\begin{itemize}
+  \item \textbf{Temps réel.} Le modèle de pose doit répondre assez vite pour que l'anatomie suive le mouvement. YOLO11n-pose, avec environ 2,87 millions de paramètres et une entrée de $320 \times 320$, est dimensionné pour ce rythme.
+  \item \textbf{Mémoire partagée.} Le casque fait cohabiter le système, le passthrough, le rendu stéréoscopique, les maillages anatomiques et l'inférence. Un petit modèle laisse la place nécessaire à l'affichage.
+  \item \textbf{Autonomie et confidentialité.} L'inférence locale fonctionne sans serveur. Les images des personnes présentes restent dans la mémoire du casque.
+  \item \textbf{Continuité vers la vision.} Les modèles de vision-langage envisagés suivent le même principe : de 256 millions à environ 2 milliards de paramètres, quantifiés sur 4 bits, pour une empreinte de 0,5 à 2,2~Go.
+\end{itemize}
+
+La taille du modèle détermine donc ce qui est possible dans le casque. Le modèle de pose compact rend possible la superposition anatomique actuelle. Les modèles de vision compacts sont la condition pour ajouter plus tard une compréhension de la scène sans dégrader l'expérience.
+
+\section{Prochaines étapes}
+
+\begin{enumerate}
+  \item Mesurer sur le casque la fréquence d'images, le temps d'inférence pour des entrées de 256, 320 et 416 pixels, la latence et le tremblement, à l'aide du journal CSV.
+  \item Valider sur le casque la mise à l'échelle par le contact des pieds avec le sol.
+  \item Ajouter le filtre des fausses détections provoquées par des écrans ou des affiches.
+  \item Réaliser le zoom individuel sur chaque structure ou région du corps, à partir des parties nommées de BodyParts3D.
+  \item Évaluer sur le Quest 3S les modèles de vision-langage compacts du tableau, en commençant par les plus légers, puis intégrer celui qui respecte le budget de mémoire et de fluidité.
+  \item Mener des essais avec des étudiants ou des enseignants pour évaluer l'usage pédagogique.
+\end{enumerate}
+
+\section{Conclusion}
+
+HumanXR réalise un prototype de réalité mixte, exécuté sur Meta Quest 3S, qui détecte les personnes devant le porteur et superpose sur la personne choisie un corps anatomique animé : squelette, muscles, organes et encéphale. Le modèle BodyParts3D fournit des structures nommées, et la sélection affiche leur nom et leur identifiant FMA. Les exigences fonctionnelles essentielles du cahier des charges sont réalisées, et les tests unitaires réussissent.
+
+Cette superposition repose sur un modèle d'intelligence artificielle compact, YOLO11n-pose, exécuté localement sur les images de la caméra de passthrough. La suite prolonge la même logique : zoomer sur chacune des parties du corps complet, déjà séparées en structures, et ajouter un modèle de vision-langage assez petit pour fonctionner dans le casque.
+
+\section*{Attributions}
+\addcontentsline{toc}{section}{Attributions}
+
+Modèles anatomiques : BodyParts3D, \copyright{} The Database Center for Life Science (DBCLS), licence Creative Commons Attribution 4.0 International. Mitsuhashi et al. (2009), \og BodyParts3D: 3D structure database for anatomical concepts \fg{}, \emph{Nucleic Acids Research}, doi:10.1093/nar/gkn613. Adaptations : conversion des axes, simplification, rig et pondérations.
+
+Modèle de pose : Ultralytics YOLO11n-pose, licence AGPL-3.0.
+
+\end{document}

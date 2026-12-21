@@ -1,0 +1,41 @@
+{
+    "name": "HumanXR.Editor",
+    "rootNamespace": "HumanXR.Editor",
+    "references": [
+        "HumanXR.Runtime",
+        "HumanXR.Quest",
+        "HumanXR.MagicLeap",
+        "Unity.InferenceEngine",
+        "Unity.InputSystem",
+        "Unity.XR.CoreUtils",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.XR.OpenXR",
+        "Unity.XR.OpenXR.Editor",
+        "Oculus.VR",
+        "Oculus.VR.Editor",
+        "meta.xr.mrutilitykit"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.meta.xr.sdk.core",
+            "expression": "",
+            "define": "HUMANXR_META"
+        },
+        {
+            "name": "com.magicleap.unitysdk",
+            "expression": "",
+            "define": "HUMANXR_MAGICLEAP"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,26 @@
+{
+    "name": "HumanXR.Quest",
+    "rootNamespace": "HumanXR",
+    "references": [
+        "HumanXR.Runtime",
+        "Oculus.VR",
+        "meta.xr.mrutilitykit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HUMANXR_META"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.meta.xr.sdk.core",
+            "expression": "",
+            "define": "HUMANXR_META"
+        }
+    ],
+    "noEngineReferences": false
+}
