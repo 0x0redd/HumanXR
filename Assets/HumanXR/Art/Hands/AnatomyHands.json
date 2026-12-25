@@ -1,0 +1,788 @@
+{
+ "source": "BodyParts3D 4.0, (c) DBCLS, CC BY 4.0",
+ "joints": [
+  "Wrist",
+  "Palm",
+  "ThumbMetacarpal",
+  "ThumbProximal",
+  "ThumbDistal",
+  "ThumbTip",
+  "IndexMetacarpal",
+  "IndexProximal",
+  "IndexIntermediate",
+  "IndexDistal",
+  "IndexTip",
+  "MiddleMetacarpal",
+  "MiddleProximal",
+  "MiddleIntermediate",
+  "MiddleDistal",
+  "MiddleTip",
+  "RingMetacarpal",
+  "RingProximal",
+  "RingIntermediate",
+  "RingDistal",
+  "RingTip",
+  "LittleMetacarpal",
+  "LittleProximal",
+  "LittleIntermediate",
+  "LittleDistal",
+  "LittleTip"
+ ],
+ "layers": [
+  {
+   "name": "Bones",
+   "parts": [
+    {
+     "name": "Distal phalanx of left index finger",
+     "id": "FJ3183",
+     "concept": "FMA23953",
+     "system": "skeletal",
+     "joint": "IndexDistal"
+    },
+    {
+     "name": "Distal phalanx of left little finger",
+     "id": "FJ3184",
+     "concept": "FMA23959",
+     "system": "skeletal",
+     "joint": "LittleDistal"
+    },
+    {
+     "name": "Distal phalanx of left middle finger",
+     "id": "FJ3186",
+     "concept": "FMA23955",
+     "system": "skeletal",
+     "joint": "MiddleDistal"
+    },
+    {
+     "name": "Distal phalanx of left ring finger",
+     "id": "FJ3187",
+     "concept": "FMA23957",
+     "system": "skeletal",
+     "joint": "RingDistal"
+    },
+    {
+     "name": "Distal phalanx of left thumb",
+     "id": "FJ3188",
+     "concept": "FMA23951",
+     "system": "skeletal",
+     "joint": "ThumbDistal"
+    },
+    {
+     "name": "Left first metacarpal bone",
+     "id": "FJ3240",
+     "concept": "FMA24465",
+     "system": "skeletal",
+     "joint": "ThumbMetacarpal"
+    },
+    {
+     "name": "Left second metacarpal bone",
+     "id": "FJ3243",
+     "concept": "FMA24467",
+     "system": "skeletal",
+     "joint": "IndexMetacarpal"
+    },
+    {
+     "name": "Left third metacarpal bone",
+     "id": "FJ3246",
+     "concept": "FMA24469",
+     "system": "skeletal",
+     "joint": "MiddleMetacarpal"
+    },
+    {
+     "name": "Left fourth metacarpal bone",
+     "id": "FJ3249",
+     "concept": "FMA24471",
+     "system": "skeletal",
+     "joint": "RingMetacarpal"
+    },
+    {
+     "name": "Left fifth metacarpal bone",
+     "id": "FJ3252",
+     "concept": "FMA24473",
+     "system": "skeletal",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Left capitate",
+     "id": "FJ3257",
+     "concept": "FMA24447",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left hamate",
+     "id": "FJ3261",
+     "concept": "FMA24449",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left lunate",
+     "id": "FJ3268",
+     "concept": "FMA24438",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left pisiform",
+     "id": "FJ3276",
+     "concept": "FMA24442",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left radius",
+     "id": "FJ3277",
+     "concept": "FMA23465",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left scaphoid",
+     "id": "FJ3278",
+     "concept": "FMA24436",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left trapezium",
+     "id": "FJ3283",
+     "concept": "FMA24444",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left trapezoid",
+     "id": "FJ3284",
+     "concept": "FMA24445",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left triquetral",
+     "id": "FJ3285",
+     "concept": "FMA24440",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left ulna",
+     "id": "FJ3286",
+     "concept": "FMA23468",
+     "system": "skeletal",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Middle phalanx of left ring finger",
+     "id": "FJ3291",
+     "concept": "FMA23942",
+     "system": "skeletal",
+     "joint": "RingIntermediate"
+    },
+    {
+     "name": "Middle phalanx of left index finger",
+     "id": "FJ3296",
+     "concept": "FMA23938",
+     "system": "skeletal",
+     "joint": "IndexIntermediate"
+    },
+    {
+     "name": "Middle phalanx of left little finger",
+     "id": "FJ3297",
+     "concept": "FMA23944",
+     "system": "skeletal",
+     "joint": "LittleIntermediate"
+    },
+    {
+     "name": "Middle phalanx of left middle finger",
+     "id": "FJ3299",
+     "concept": "FMA23940",
+     "system": "skeletal",
+     "joint": "MiddleIntermediate"
+    },
+    {
+     "name": "Proximal phalanx of left index finger",
+     "id": "FJ3313",
+     "concept": "FMA71915",
+     "system": "skeletal",
+     "joint": "IndexProximal"
+    },
+    {
+     "name": "Proximal phalanx of left little finger",
+     "id": "FJ3314",
+     "concept": "FMA66791",
+     "system": "skeletal",
+     "joint": "LittleProximal"
+    },
+    {
+     "name": "Proximal phalanx of left middle finger",
+     "id": "FJ3316",
+     "concept": "FMA71908",
+     "system": "skeletal",
+     "joint": "MiddleProximal"
+    },
+    {
+     "name": "Proximal phalanx of left ring finger",
+     "id": "FJ3317",
+     "concept": "FMA71916",
+     "system": "skeletal",
+     "joint": "RingProximal"
+    },
+    {
+     "name": "Proximal phalanx of left thumb",
+     "id": "FJ3318",
+     "concept": "FMA65470",
+     "system": "skeletal",
+     "joint": "ThumbProximal"
+    }
+   ]
+  },
+  {
+   "name": "Muscles",
+   "parts": [
+    {
+     "name": "Abductor digiti minimi of left hand",
+     "id": "FJ1466M",
+     "concept": "FMA37397",
+     "system": "muscular",
+     "joint": "LittleProximal"
+    },
+    {
+     "name": "Flexor digiti minimi brevis of left hand",
+     "id": "FJ1470M",
+     "concept": "FMA37399",
+     "system": "muscular",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Left extensor carpi ulnaris",
+     "id": "FJ1472M",
+     "concept": "FMA38508",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Humeral head of left flexor carpi ulnaris",
+     "id": "FJ1473M",
+     "concept": "FMA38618",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left flexor digitorum superficialis",
+     "id": "FJ1475M",
+     "concept": "FMA38471",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Oblique head of left adductor pollicis",
+     "id": "FJ1481M",
+     "concept": "FMA46122",
+     "system": "muscular",
+     "joint": "IndexMetacarpal"
+    },
+    {
+     "name": "Opponens digiti minimi of left hand",
+     "id": "FJ1482M",
+     "concept": "FMA37401",
+     "system": "muscular",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Left abductor pollicis brevis",
+     "id": "FJ1483M",
+     "concept": "FMA37387",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left abductor pollicis longus",
+     "id": "FJ1484M",
+     "concept": "FMA38517",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left brachioradialis",
+     "id": "FJ1487M",
+     "concept": "FMA38487",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left extensor carpi radialis brevis",
+     "id": "FJ1489M",
+     "concept": "FMA38499",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left extensor carpi radialis longus",
+     "id": "FJ1490M",
+     "concept": "FMA38496",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left extensor digiti minimi",
+     "id": "FJ1491M",
+     "concept": "FMA38505",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left extensor digitorum",
+     "id": "FJ1492M",
+     "concept": "FMA38502",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left extensor indicis",
+     "id": "FJ1493M",
+     "concept": "FMA38526",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left extensor pollicis brevis",
+     "id": "FJ1494M",
+     "concept": "FMA38520",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left extensor pollicis longus",
+     "id": "FJ1495M",
+     "concept": "FMA38523",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left flexor carpi radialis",
+     "id": "FJ1496M",
+     "concept": "FMA38461",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left flexor digitorum profundus",
+     "id": "FJ1497M",
+     "concept": "FMA38480",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left flexor pollicis longus",
+     "id": "FJ1498M",
+     "concept": "FMA38484",
+     "system": "muscular",
+     "joint": "ThumbDistal"
+    },
+    {
+     "name": "Left flexor digitorum superficialis",
+     "id": "FJ1499M",
+     "concept": "FMA38471",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left opponens pollicis",
+     "id": "FJ1501M",
+     "concept": "FMA37391",
+     "system": "muscular",
+     "joint": "ThumbMetacarpal"
+    },
+    {
+     "name": "Left palmaris longus",
+     "id": "FJ1502M",
+     "concept": "FMA38464",
+     "system": "muscular",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Left pronator quadratus",
+     "id": "FJ1503M",
+     "concept": "FMA38455",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Set of dorsal interossei of left hand",
+     "id": "FJ1509M",
+     "concept": "FMA42405",
+     "system": "muscular",
+     "joint": "MiddleMetacarpal"
+    },
+    {
+     "name": "Set of lumbricals of left hand",
+     "id": "FJ1510M",
+     "concept": "FMA42399",
+     "system": "muscular",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Set of palmar interossei of left hand",
+     "id": "FJ1511M",
+     "concept": "FMA42403",
+     "system": "muscular",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Superficial head of left flexor pollicis brevis",
+     "id": "FJ1514M",
+     "concept": "FMA65199",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Transverse head of left adductor pollicis",
+     "id": "FJ1515M",
+     "concept": "FMA46124",
+     "system": "muscular",
+     "joint": "MiddleMetacarpal"
+    },
+    {
+     "name": "Left extensor carpi ulnaris",
+     "id": "FJ1517M",
+     "concept": "FMA38508",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Ulnar head of left flexor carpi ulnaris",
+     "id": "FJ1518M",
+     "concept": "FMA38620",
+     "system": "muscular",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Flexor retinaculum of left wrist",
+     "id": "FJ1471M",
+     "concept": "FMA40121",
+     "system": "sensory",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Interosseous membrane of left forearm",
+     "id": "FJ1476M",
+     "concept": "FMA23708",
+     "system": "connective",
+     "joint": "Wrist"
+    }
+   ]
+  },
+  {
+   "name": "Vessels",
+   "parts": [
+    {
+     "name": "Left deep palmar arch",
+     "id": "FJ2227",
+     "concept": "FMA22840",
+     "system": "arterial",
+     "joint": "IndexMetacarpal"
+    },
+    {
+     "name": "Dorsal carpal branch of left radial artery",
+     "id": "FJ2231",
+     "concept": "FMA22773",
+     "system": "arterial",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left dorsal carpal branch of ulnar artery",
+     "id": "FJ2236",
+     "concept": "FMA22822",
+     "system": "arterial",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left palmar metacarpal artery",
+     "id": "FJ2237",
+     "concept": "FMA22865",
+     "system": "arterial",
+     "joint": "IndexMetacarpal"
+    },
+    {
+     "name": "Left radial artery",
+     "id": "FJ2242",
+     "concept": "FMA22734",
+     "system": "arterial",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left superficial palmar arterial arch",
+     "id": "FJ2248",
+     "concept": "FMA22837",
+     "system": "arterial",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left ulnar artery",
+     "id": "FJ2258",
+     "concept": "FMA22798",
+     "system": "arterial",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left arteria radialis indicis",
+     "id": "FJ2314",
+     "concept": "FMA22778",
+     "system": "arterial",
+     "joint": "IndexMetacarpal"
+    },
+    {
+     "name": "Left first common palmar digital artery",
+     "id": "FJ2315",
+     "concept": "FMA85118",
+     "system": "arterial",
+     "joint": "MiddleMetacarpal"
+    },
+    {
+     "name": "Left second common palmar digital artery",
+     "id": "FJ2316",
+     "concept": "FMA85120",
+     "system": "arterial",
+     "joint": "RingMetacarpal"
+    },
+    {
+     "name": "Left third common palmar digital artery",
+     "id": "FJ2317",
+     "concept": "FMA85122",
+     "system": "arterial",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Set of dorsal digital arteries",
+     "id": "FJ2318",
+     "concept": "FMA70801",
+     "system": "arterial",
+     "joint": "IndexMetacarpal"
+    },
+    {
+     "name": "Left arteria radialis indicis",
+     "id": "FJ2332",
+     "concept": "FMA22778",
+     "system": "arterial",
+     "joint": "IndexProximal"
+    },
+    {
+     "name": "Medial proper palmar digital artery of left index finger",
+     "id": "FJ2333",
+     "concept": "FMA23051",
+     "system": "arterial",
+     "joint": "IndexProximal"
+    },
+    {
+     "name": "Lateral proper palmar digital artery of left middle finger",
+     "id": "FJ2334",
+     "concept": "FMA22860",
+     "system": "arterial",
+     "joint": "MiddleProximal"
+    },
+    {
+     "name": "Lateral proper palmar digital artery of left ring finger",
+     "id": "FJ2335",
+     "concept": "FMA85116",
+     "system": "arterial",
+     "joint": "RingProximal"
+    },
+    {
+     "name": "Lateral proper palmar digital artery of left little finger",
+     "id": "FJ2336",
+     "concept": "FMA23055",
+     "system": "arterial",
+     "joint": "LittleProximal"
+    },
+    {
+     "name": "Left fourth common palmar digital artery",
+     "id": "FJ2337",
+     "concept": "FMA85124",
+     "system": "arterial",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Left arteria princeps pollicis",
+     "id": "FJ2338",
+     "concept": "FMA22907",
+     "system": "arterial",
+     "joint": "ThumbMetacarpal"
+    },
+    {
+     "name": "Left arteria princeps pollicis",
+     "id": "FJ2339",
+     "concept": "FMA22907",
+     "system": "arterial",
+     "joint": "ThumbMetacarpal"
+    },
+    {
+     "name": "Set of dorsal metacarpal arteries",
+     "id": "FJ2348",
+     "concept": "FMA70800",
+     "system": "arterial",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left basilic vein",
+     "id": "FJ2218",
+     "concept": "FMA22910",
+     "system": "venous",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left cephalic vein",
+     "id": "FJ2220",
+     "concept": "FMA13326",
+     "system": "venous",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Dorsal venous network of left hand",
+     "id": "FJ2228",
+     "concept": "FMA62507",
+     "system": "venous",
+     "joint": "IndexMetacarpal"
+    },
+    {
+     "name": "Left deep palmar venous arch",
+     "id": "FJ2229",
+     "concept": "FMA22913",
+     "system": "venous",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left median antebrachial vein",
+     "id": "FJ2234",
+     "concept": "FMA22969",
+     "system": "venous",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left palmar metacarpal vein",
+     "id": "FJ2238",
+     "concept": "FMA22921",
+     "system": "venous",
+     "joint": "IndexMetacarpal"
+    },
+    {
+     "name": "Left radial vein",
+     "id": "FJ2244",
+     "concept": "FMA22949",
+     "system": "venous",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left superficial palmar venous arch",
+     "id": "FJ2249",
+     "concept": "FMA22916",
+     "system": "venous",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Left ulnar vein",
+     "id": "FJ2260",
+     "concept": "FMA22952",
+     "system": "venous",
+     "joint": "Wrist"
+    },
+    {
+     "name": "Proper palmar digital vein of left little finger",
+     "id": "FJ2319",
+     "concept": "FMA85103",
+     "system": "venous",
+     "joint": "MiddleMetacarpal"
+    },
+    {
+     "name": "Left palmar metacarpal vein",
+     "id": "FJ2320",
+     "concept": "FMA22921",
+     "system": "venous",
+     "joint": "ThumbMetacarpal"
+    },
+    {
+     "name": "Proper palmar digital vein of left little finger",
+     "id": "FJ2321",
+     "concept": "FMA85103",
+     "system": "venous",
+     "joint": "LittleMetacarpal"
+    },
+    {
+     "name": "Common palmar digital vein",
+     "id": "FJ2322",
+     "concept": "FMA22923",
+     "system": "venous",
+     "joint": "MiddleMetacarpal"
+    },
+    {
+     "name": "Left palmar metacarpal vein",
+     "id": "FJ2323",
+     "concept": "FMA22921",
+     "system": "venous",
+     "joint": "ThumbMetacarpal"
+    },
+    {
+     "name": "Proper palmar digital vein of left index finger",
+     "id": "FJ2324",
+     "concept": "FMA85097",
+     "system": "venous",
+     "joint": "IndexProximal"
+    },
+    {
+     "name": "Proper palmar digital vein of left index finger",
+     "id": "FJ2325",
+     "concept": "FMA85097",
+     "system": "venous",
+     "joint": "IndexProximal"
+    },
+    {
+     "name": "Proper palmar digital vein of left middle finger",
+     "id": "FJ2326",
+     "concept": "FMA85099",
+     "system": "venous",
+     "joint": "MiddleProximal"
+    },
+    {
+     "name": "Proper palmar digital vein of left ring finger",
+     "id": "FJ2327",
+     "concept": "FMA85101",
+     "system": "venous",
+     "joint": "RingIntermediate"
+    },
+    {
+     "name": "Proper palmar digital vein of left ring finger",
+     "id": "FJ2328",
+     "concept": "FMA85101",
+     "system": "venous",
+     "joint": "RingProximal"
+    },
+    {
+     "name": "Proper palmar digital vein of left little finger",
+     "id": "FJ2329",
+     "concept": "FMA85103",
+     "system": "venous",
+     "joint": "LittleProximal"
+    },
+    {
+     "name": "Proper palmar digital vein of left middle finger",
+     "id": "FJ2340",
+     "concept": "FMA85099",
+     "system": "venous",
+     "joint": "MiddleIntermediate"
+    }
+   ]
+  },
+  {
+   "name": "Skin",
+   "parts": [
+    {
+     "name": "Skin",
+     "id": "FJ2810",
+     "concept": "FMA7163",
+     "system": "integumentary",
+     "joint": "Wrist"
+    }
+   ]
+  }
+ ]
+}

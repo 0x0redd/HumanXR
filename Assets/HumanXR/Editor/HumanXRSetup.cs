@@ -25,6 +25,7 @@ namespace HumanXR.Editor
         public const string MagicLeapScenePath = Root + "/Scenes/AnatomyMR_ML2.unity";
         const string ModelDir = Root + "/ML/Models";
         const string AnatomyDir = Root + "/Art/Anatomy";
+        const string HandsDir = Root + "/Art/Hands";
 
         // ------------------------------------------------------------------ project
 #if HUMANXR_META
@@ -99,6 +100,7 @@ namespace HumanXR.Editor
             Assign(pcaSource, "cameraAccess", pca);
 
             var model = BuildPipeline(root, app, platform, pcaSource, centerEye, rightController);
+            AddAnatomyHands(app, centerEye.parent, centerEye);
             SaveSceneAsTarget(scene, ScenePath, HumanXRTargets.Target.MetaQuest);
 
             Debug.Log($"[HumanXR] Scene created at {ScenePath}. Pose model: {(model != null ? AssetDatabase.GetAssetPath(model) : "NONE - export one into " + ModelDir)}");
@@ -304,7 +306,63 @@ namespace HumanXR.Editor
             return true;
         }
 
-        [MenuItem("HumanXR/Assign Pose Model To Scene", priority = 4)]
+        [MenuItem("HumanXR/4. Add Anatomy Hands (hand tracking) To Open Scene", priority = 4)]
+        public static void AddAnatomyHandsMenu()
+        {
+            var app = Object.FindFirstObjectByType<HumanXRApp>();
+            var viewer = Camera.main != null ? Camera.main.transform : null;
+            if (app == null || viewer == null) { EditorUtility.DisplayDialog("HumanXR", "Open the HumanXR scene first (it needs a HumanXRApp and a Main Camera).", "OK"); return; }
+            if (AddAnatomyHands(app, viewer.parent, viewer))
+            {
+                EditorSceneManager.MarkSceneDirty(app.gameObject.scene);
+                EditorSceneManager.SaveScene(app.gameObject.scene);
+            }
+        }
+
+        /// <summary>
+        /// Adds (or refreshes) the anatomy hands under the tracking space, so hand joint poses (given in
+        /// tracking space) land on the user's real hands. Models from Tools~/blender_build_hands.py.
+        /// </summary>
+        public static bool AddAnatomyHands(HumanXRApp app, Transform trackingSpace, Transform viewer)
+        {
+            var left = AssetDatabase.LoadAssetAtPath<GameObject>(HandsDir + "/AnatomyHand_L.fbx");
+            var right = AssetDatabase.LoadAssetAtPath<GameObject>(HandsDir + "/AnatomyHand_R.fbx");
+            var parts = AssetDatabase.LoadAssetAtPath<TextAsset>(HandsDir + "/AnatomyHands.json");
+            if (left == null || right == null || parts == null)
+            {
+                Debug.LogWarning($"[HumanXR] Hand models not found in {HandsDir} - run Tools~/extract_hand_parts.py and Tools~/blender_build_hands.py (see README).");
+                return false;
+            }
+            foreach (var old in Object.FindObjectsByType<AnatomyHands>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Object.DestroyImmediate(old.gameObject);
+            var go = new GameObject("Anatomy Hands");
+            go.transform.SetParent(trackingSpace != null ? trackingSpace : app.transform, false);
+            var hands = go.AddComponent<AnatomyHands>();
+            Assign(hands, "leftModel", left);
+            Assign(hands, "rightModel", right);
+            Assign(hands, "partsJson", parts);
+            Assign(hands, "shader", Shader.Find("HumanXR/AnatomySkinned"));
+            Assign(hands, "trackingSpace", trackingSpace);
+            Assign(hands, "viewer", viewer);
+            AssignClips(hands, "leftClips", HandsDir + "/AnatomyHand_L.fbx");
+            AssignClips(hands, "rightClips", HandsDir + "/AnatomyHand_R.fbx");
+            Assign(app, "hands", hands);
+            Debug.Log("[HumanXR] Added anatomy hands under " + (trackingSpace != null ? trackingSpace.name : app.name));
+            return true;
+        }
+
+        static void AssignClips(Object target, string field, string fbx)
+        {
+            var clips = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<AnimationClip>()
+                .Where(c => !c.name.StartsWith("__preview__")).OrderBy(c => c.name).ToArray();
+            var so = new SerializedObject(target);
+            var prop = so.FindProperty(field);
+            prop.arraySize = clips.Length;
+            for (int i = 0; i < clips.Length; i++) prop.GetArrayElementAtIndex(i).objectReferenceValue = clips[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        [MenuItem("HumanXR/Assign Pose Model To Scene", priority = 5)]
         public static void AssignModel()
         {
             var est = Object.FindFirstObjectByType<PoseEstimator>();

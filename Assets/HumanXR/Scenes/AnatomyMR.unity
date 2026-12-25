@@ -418,6 +418,71 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1343561297}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &260424420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 260424421}
+  - component: {fileID: 260424422}
+  m_Layer: 0
+  m_Name: Anatomy Hands
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &260424421
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 260424420}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 549462571}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &260424422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 260424420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b04ec89e37f04e142bea2281d92b6fd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftModel: {fileID: 919132149155446097, guid: 612cc2b07b2d55b4bb8e1f5785056e8b, type: 3}
+  rightModel: {fileID: 919132149155446097, guid: fa47748b1c1552348b3cbe28e1c29e60, type: 3}
+  partsJson: {fileID: 4900000, guid: 66e5002def9858249852a812695691df, type: 3}
+  shader: {fileID: 4800000, guid: 789e857661fac0a4a8786e8ddcc0de50, type: 3}
+  trackingSpace: {fileID: 549462571}
+  viewer: {fileID: 549462573}
+  leftClips:
+  - {fileID: 6110356023567563079, guid: 612cc2b07b2d55b4bb8e1f5785056e8b, type: 3}
+  - {fileID: 3296899165810468327, guid: 612cc2b07b2d55b4bb8e1f5785056e8b, type: 3}
+  - {fileID: -8879582549520677223, guid: 612cc2b07b2d55b4bb8e1f5785056e8b, type: 3}
+  - {fileID: 4880310712057675289, guid: 612cc2b07b2d55b4bb8e1f5785056e8b, type: 3}
+  - {fileID: -2536912075117166573, guid: 612cc2b07b2d55b4bb8e1f5785056e8b, type: 3}
+  rightClips:
+  - {fileID: -5569385501028724116, guid: fa47748b1c1552348b3cbe28e1c29e60, type: 3}
+  - {fileID: 6420661548714843374, guid: fa47748b1c1552348b3cbe28e1c29e60, type: 3}
+  - {fileID: 3839628279198859557, guid: fa47748b1c1552348b3cbe28e1c29e60, type: 3}
+  - {fileID: -1520744447623422844, guid: fa47748b1c1552348b3cbe28e1c29e60, type: 3}
+  - {fileID: 739074719095481746, guid: fa47748b1c1552348b3cbe28e1c29e60, type: 3}
+  previewWithoutTracking: 1
+  fadeSpeed: 6
+  movingSpeed: 180
 --- !u!1 &282959375
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,6 +683,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 459718, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1356707315}
+    - targetCorrespondingSourceObject: {fileID: 459718, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 260424421}
     - targetCorrespondingSourceObject: {fileID: 400002, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1503426142}
@@ -1035,6 +1103,7 @@ MonoBehaviour:
   stickFigure: {fileID: 282959376}
   anatomy: {fileID: 1248319841}
   riggedAnatomy: {fileID: 1092165028}
+  hands: {fileID: 260424422}
   personButtons: {fileID: 76271546}
   debugPanel: {fileID: 1503426143}
   hud: {fileID: 528965064}

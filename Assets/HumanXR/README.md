@@ -69,7 +69,24 @@ A floating **button** appears above every person the camera sees. Point the righ
 | **Left stick click** | Debug: camera panel with keypoints + stick figure |
 | **Left trigger + Menu** | Start/stop the CSV tracking log (numbers only, never images) → `Android/data/<package>/files` |
 
-The HUD shows FPS, pose rate, inference time, capture-to-render latency, body distance, detection rate and a body-confidence bar. It also warns when the person is partly out of view or more than one person is visible.
+With **hand tracking** (put the controllers down): **right pinch** = select (person button or structure), **left pinch** = next view mode. Calibrate, reset and next person need the controllers.
+
+The HUD shows instructions, the tracking state and warnings (person partly out of view, more than one person visible), with the controls underneath. Performance and tracking numbers (FPS, pose rate, inference time, latency, body distance, detection rate, camera, model and hand status) appear only while the debug view is on (left stick click / D).
+
+## Anatomy on your own hands (Quest hand tracking)
+
+When the Quest tracks your hands, each hand carries its own anatomy, laid over your real hand in passthrough. It shows bones (carpals, metacarpals, phalanges, distal radius and ulna), intrinsic muscles and the forearm tendons running into the hand, arteries (red) and veins (blue), and a faint skin. Every bone, tendon, vessel and the skin follow each finger joint, and each segment is stretched to your own bone lengths. The layers follow the view mode: Skeleton = bones, Muscles = muscles and tendons, Organs = vessels, Combined = all of them, Movement = muscles and tendons of the moving joints glow. BodyParts3D has no hand nerves, so none are shown.
+
+* **Runtime:** `Scripts/Hands/AnatomyHands.cs` reads the 26 joints from Unity XR Hands (OpenXR `XR_EXT_hand_tracking`, the "Hand Tracking Subsystem" feature). `HandRig.cs` poses the skinned FBX. Each joint's orientation is rebuilt from joint positions only, the same way for the model's rest pose and for your hand, so no runtime axis convention matters.
+* **Editor:** without a headset the Blender test animations (Wave, Fist, Pinch, Point) play on two hands held in front of the camera.
+* **Setup:** HumanXR > 4. Add Anatomy Hands To Open Scene (Create Anatomy MR Scene adds them too). Quest needs hand tracking on: `OculusProjectConfig` Controllers and Hands, the OpenXR features Hand Tracking Subsystem and Meta Hand Tracking Aim (the Quest target of HumanXR > Target keeps them), and the `HAND_TRACKING` permission in the manifest.
+* **Rebuilding the hand models** (from the project root):
+  ```
+  uv run --python 3.12 --with numpy --with scipy --with fast-simplification python Assets/HumanXR/Tools~/extract_hand_parts.py
+  "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P Assets/HumanXR/Tools~/blender_build_hands.py -- --renders <folder for check images>
+  ```
+  1. The first script cuts the hand structures out of BodyParts3D, measures the joint centres from the real bones, skins every vertex (bones rigid, soft tissue by nearest bone surface, smoothed) and mirrors the right hand.
+  2. The second builds the armatures, vertex groups and the 5 animations in Blender. It checks edge stretch, renders check images and exports `Art/Hands/AnatomyHand_L/R.fbx`. The `.blend` files are saved in `3d/hands/`.
 
 ## Code map (guide section 8)
 
@@ -82,10 +99,11 @@ The HUD shows FPS, pose rate, inference time, capture-to-render latency, body di
 | `Scripts/Reconstruction` | `BodyReconstructor` (2D→3D), `BodyProfile`, `RayMath` |
 | `Scripts/Calibration` | `BodyCalibration` (known-distance or assumed-shoulder-width) |
 | `Scripts/Anatomy/Rigged` | `SkinnedAnatomyBody` (BodyParts3D meshes skinned to a 19-bone rig and driven by the 3D pose), `RiggedAnatomyView` (modes, picking, activity glow), `AnatomyLayerData` (loader) |
+| `Scripts/Hands` | `AnatomyHands` (anatomy on your own hands, from XR Hands), `HandRig` (`HandJoints`, `HandFrames`, skinned-hand driver) |
 | `Scripts/Anatomy` | `IAnatomyView`. Procedural fallback: `ProceduralAnatomyBody`, `AnatomyViewController`, `AnatomyPart`. Also `HumanoidRetargeter` |
 | `Scripts/UI` | `PersonButtons` (a selection button over each person), `StatusHud`, `Labels` |
 | `Scripts/Diagnostics` | `PerformanceStats`, `TrackingRecorder` |
-| `Tests/EditMode` | letterbox, decoder, ray math, One Euro, a synthetic end-to-end reconstruction test, Magic Leap camera intrinsics and pose alignment |
+| `Tests/EditMode` | letterbox, decoder, ray math, One Euro, a synthetic end-to-end reconstruction test, Magic Leap camera intrinsics and pose alignment, anatomy hands (joint names, left/right, frame maths, skinned driver) |
 
 ## How the 3D lifting works (for the report)
 
@@ -122,7 +140,7 @@ How the rig is retargeted at runtime:
 * The torso is modelled as planar, so torso *twist* about the vertical axis is not recovered (shoulders stay equidistant).
 * Forward/backward limb ambiguity can still flip under noisy keypoints or very fast motion.
 * The anatomy is one reference adult male (BodyParts3D), scaled to the estimated proportions and posed from 17 keypoints. It does not image the person. "Muscle activity" in Movement mode is inferred from joint speed, not measured (no EMG).
-* No wrist, finger, foot or spine twist is tracked (COCO-17), so hands and feet follow their parent segment.
+* On other people, no wrist, finger, foot or spine twist is tracked (COCO-17), so hands and feet follow their parent segment. Your own hands are fully tracked; there the anatomy follows every finger joint, but not the twist of a finger about its own axis.
 * Person buttons place depth from average shoulder width or height, which is within about 15%: fine for a button, not for measurement.
 * The overlay lags real movement by about one inference cycle plus filtering (the HUD reports the measured latency).
 

@@ -9,7 +9,9 @@
                 "com.meta.openxr.feature.metaxr",
                 "com.meta.openxr.feature.input.oculustouch.proximity",
                 "com.meta.openxr.feature.foveation",
-                "com.meta.openxr.feature.spacewarp"
+                "com.meta.openxr.feature.spacewarp",
+                "com.unity.openxr.feature.input.handtracking",
+                "com.unity.openxr.feature.input.metahandtrackingaim"
             ],
             "enabledFeatureSets": [
                 "com.meta.openxr.featureset.metaxr"

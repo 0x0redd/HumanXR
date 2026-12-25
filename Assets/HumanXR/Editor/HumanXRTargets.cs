@@ -42,6 +42,8 @@ namespace HumanXR.Editor
             "com.meta.openxr.feature.input.oculustouch.proximity",
             "com.meta.openxr.feature.foveation",
             "com.meta.openxr.feature.spacewarp",
+            "com.unity.openxr.feature.input.handtracking",          // XR Hands: joints for the anatomy hands
+            "com.unity.openxr.feature.input.metahandtrackingaim",   // Meta pinch / aim on top of it
         };
 
         static readonly string[] DefaultMagicLeapFeatures =
@@ -300,7 +302,10 @@ namespace HumanXR.Editor
             {
                 var a = (OpenXRFeatureAttribute)Attribute.GetCustomAttribute(f.GetType(), typeof(OpenXRFeatureAttribute));
                 if (a == null) continue;
-                yield return (f, a.FeatureId, a.Company ?? "", a.UiName);
+                // Unity's Microsoft Hand Interaction profile (HoloLens) reuses XR Hands' feature id
+                // "com.unity.openxr.feature.input.handtracking"; give it its own so they can't be confused.
+                string id = f.GetType().Name.Contains("Microsoft") ? a.FeatureId + ".microsoft" : a.FeatureId;
+                yield return (f, id, a.Company ?? "", a.UiName);
             }
         }
 
@@ -311,12 +316,34 @@ namespace HumanXR.Editor
             catch (Exception e) { Debug.LogWarning("[HumanXR] Couldn't read " + StatePath + ": " + e.Message); return new State(); }
         }
 
+        /// <summary>The min SDK saved for a headset (its default if never switched away from).</summary>
+        internal static int SavedMinSdk(Target target) =>
+            Load().targets.Find(t => t.target == target.ToString())?.minSdk ?? Defaults(target).minSdk;
+
         static void Save(State state) => File.WriteAllText(StatePath, JsonUtility.ToJson(state, true));
 
         static void Store(State state, TargetSettings s)
         {
             state.targets.RemoveAll(t => t.target == s.target);
             state.targets.Add(s);
+        }
+    }
+
+    /// <summary>
+    /// The Magic Leap SDK's build preprocessor (callback order 0) forces min SDK 29 on every Android
+    /// OpenXR build, Quest builds included. This runs after it and puts back the Quest's own min SDK.
+    /// </summary>
+    class QuestMinSdkPreprocessor : UnityEditor.Build.IPreprocessBuildWithReport
+    {
+        public int callbackOrder => 100;
+
+        public void OnPreprocessBuild(UnityEditor.Build.Reporting.BuildReport report)
+        {
+            if (report.summary.platform != BuildTarget.Android || HumanXRTargets.Current != HumanXRTargets.Target.MetaQuest) return;
+            var wanted = (AndroidSdkVersions)HumanXRTargets.SavedMinSdk(HumanXRTargets.Target.MetaQuest);
+            if (PlayerSettings.Android.minSdkVersion == wanted) return;
+            Debug.Log($"[HumanXR] Quest build: min SDK {(int)PlayerSettings.Android.minSdkVersion} -> {(int)wanted} (the Magic Leap SDK sets 29 for every Android build)");
+            PlayerSettings.Android.minSdkVersion = wanted;
         }
     }
 }

@@ -3,7 +3,8 @@
     "rootNamespace": "HumanXR",
     "references": [
         "Unity.InferenceEngine",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.XR.Hands"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

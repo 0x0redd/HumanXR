@@ -33,6 +33,8 @@ namespace HumanXR
         [Tooltip("Procedural fallback, used when the BodyParts3D anatomy is not available.")]
         [SerializeField] AnatomyViewController anatomy;
         [SerializeField] RiggedAnatomyView riggedAnatomy;
+        [Tooltip("Anatomy on the user's own hands (hand tracking). Follows the same view mode.")]
+        [SerializeField] AnatomyHands hands;
         [SerializeField] PersonButtons personButtons;
         [SerializeField] CameraDebugPanel debugPanel;
         [SerializeField] StatusHud hud;
@@ -176,6 +178,7 @@ namespace HumanXR
             if (_poseFresh) _stats.OnRender(pose.Time, now);
             _poseFresh = false;
 
+            if (hands != null && _view != null) hands.Mode = _view.Mode;
             if (debugPanel != null) debugPanel.gameObject.SetActive(_debug);
             UpdatePointer();
             UpdateHud(now);
@@ -354,30 +357,21 @@ namespace HumanXR
                 if (_view != null && _view.SelectedName != null) sb.AppendLine("Selected: " + _view.SelectedName);
                 if (!string.IsNullOrEmpty(_calibration.Message) && _phase != Phase.Anatomy) sb.AppendLine(_calibration.Message);
                 if (!string.IsNullOrEmpty(_lastMessage)) sb.AppendLine(_lastMessage);
-                sb.Append(ConfidenceBar());
-                body = sb.ToString();
+                body = sb.ToString().TrimEnd();
             }
 
-            string footer = $"{_stats.Fps:F0} fps | pose {_stats.InferenceHz:F0} Hz, {_stats.InferenceMs:F0} ms | latency {_stats.LatencyMs:F0} ms | " +
-                            $"depth {_recon.Pose.Depth:F2} m{(_recon.DepthFromFloor ? " (feet)" : "")} size x{_recon.AutoScale:F2} | det {_stats.DetectionRate:P0}{(_recorder.IsRecording ? " | REC" : "")}\n" +
-                            $"{camStatus} | {modelStatus}\n" +
-                            (platform != null ? platform.ControlsHint : "click: person button / structure   C calibrate  R reset  V mode  T next person  D debug");
+            string controls = platform != null ? platform.ControlsHint : "click: person button / structure   C calibrate  R reset  V mode  T next person  D debug";
+            // Performance and tracking numbers are for debugging only: shown with the camera debug view.
+            string footer = _debug
+                ? $"{_stats.Fps:F0} fps | pose {_stats.InferenceHz:F0} Hz, {_stats.InferenceMs:F0} ms | latency {_stats.LatencyMs:F0} ms | " +
+                  $"depth {_recon.Pose.Depth:F2} m{(_recon.DepthFromFloor ? " (feet)" : "")} size x{_recon.AutoScale:F2} | det {_stats.DetectionRate:P0}{(_recorder.IsRecording ? " | REC" : "")}\n" +
+                  $"{camStatus} | {modelStatus}{(hands != null ? " | " + hands.Status : "")}\n" + controls
+                : (_recorder.IsRecording ? "REC\n" : "") + controls;
             hud.Set(title, body, footer, color);
         }
 
         string CalibrateKey => platform != null ? platform.CalibrateButton : "C";
         string NextKey => platform != null ? platform.NextPersonButton : "T";
         string SelectHint => platform != null ? platform.SelectHint : "click it";
-
-        string ConfidenceBar()
-        {
-            if (_tracker.State != TrackingState.Tracking) return "";
-            float sum = 0; int n = 0;
-            for (int k = (int)Kp.LeftShoulder; k < Coco.Count; k++) { sum += _tracker.Target.Confidence[k]; n++; }
-            float c = sum / n;
-            int bars = Mathf.RoundToInt(c * 10);
-            string col = c > 0.7f ? "#66ff88" : c > 0.45f ? "#ffcc55" : "#ff6655";
-            return $"Body confidence <color={col}>{new string('|', bars)}{new string('.', 10 - bars)}</color> {c:P0}";
-        }
     }
 }
