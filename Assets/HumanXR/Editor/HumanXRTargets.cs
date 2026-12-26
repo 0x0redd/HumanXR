@@ -126,7 +126,9 @@ namespace HumanXR.Editor
         }
 
         [MenuItem("HumanXR/Build/Current Target (Development APK)", priority = 60)]
-        static void BuildCurrentTargetMenu() => EditorApplication.delayCall += () => BuildCurrentTarget(true);
+        // Builds right away: a delayCall only runs on an Editor update, which does not happen while
+        // Unity is in the background, so a queued build could wait indefinitely.
+        static void BuildCurrentTargetMenu() => BuildCurrentTarget(true);
 
         /// <summary>
         /// Builds a development APK for the current target into Builds/HumanXR_&lt;target&gt;.apk and writes a

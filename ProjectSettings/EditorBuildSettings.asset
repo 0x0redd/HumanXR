@@ -6,9 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/HumanXR/Scenes/BodyParts3D.unity
+    guid: 8bf51fb3142237848adcf6a94b5a801b
+  - enabled: 1
     path: Assets/HumanXR/Scenes/AnatomyMR.unity
     guid: 8f853c3a64795164c859094a917d9791
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: c6e2addd7e4b2d047b51f26c550520b1, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 16595c10038aabe4b8d8e937d26717ea, type: 2}

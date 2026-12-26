@@ -69,12 +69,24 @@ namespace HumanXR
         float _introTimer;
         string _lastMessage = "";
 
+        static bool HeadsetRunning()
+        {
+            var displays = new System.Collections.Generic.List<UnityEngine.XR.XRDisplaySubsystem>();
+            SubsystemManager.GetSubsystems(displays);
+            foreach (var d in displays) if (d.running) return true;
+            return false;
+        }
+
         void Awake()
         {
 #if UNITY_EDITOR
-            // In the Editor use the webcam; the headset camera APIs only work in a device build.
-            _source = editorSource != null ? editorSource : deviceSource;
-            if (deviceSource != null && editorSource != null) deviceSource.gameObject.SetActive(false);
+            // Editor with a headset over Link: use the Quest camera (needs "Passthrough over Meta
+            // Horizon Link" and "Passthrough Camera API permissions" in the Link app's Developer settings).
+            // Editor with no headset: the PC webcam, for desk testing only.
+            bool useHeadsetCamera = deviceSource != null && (editorSource == null || HeadsetRunning());
+            _source = useHeadsetCamera ? deviceSource : editorSource;
+            var unused = useHeadsetCamera ? editorSource : deviceSource;
+            if (unused != null) unused.gameObject.SetActive(false);
 #else
             _source = deviceSource;
             if (editorSource != null) editorSource.gameObject.SetActive(false);
@@ -189,7 +201,7 @@ namespace HumanXR
         {
             var input = platform != null ? platform.ReadInput() : default;
             bool calibrate = input.Calibrate, reset = input.Reset, cycle = input.CycleMode, switchTarget = input.NextPerson;
-            bool select = input.Select, debug = input.ToggleDebug, record = input.ToggleRecord;
+            bool select = input.Select, debug = input.ToggleDebug, record = input.ToggleRecord, back = input.ReturnToExhibit;
             Ray? selectRay = null;
             if (select && pointer != null) selectRay = new Ray(pointer.position, pointer.forward);
 
@@ -200,6 +212,7 @@ namespace HumanXR
                 calibrate |= kb.cKey.wasPressedThisFrame; reset |= kb.rKey.wasPressedThisFrame;
                 cycle |= kb.vKey.wasPressedThisFrame; switchTarget |= kb.tKey.wasPressedThisFrame;
                 debug |= kb.dKey.wasPressedThisFrame; record |= kb.f9Key.wasPressedThisFrame;
+                back |= kb.escapeKey.wasPressedThisFrame;
                 for (int i = 0; i < 5; i++) if (kb[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame) { if (_view != null) _view.SetMode((ViewMode)i); }
             }
             var mouse = Mouse.current;
@@ -212,6 +225,11 @@ namespace HumanXR
                     selectRay = cam.ScreenPointToRay(pos);
             }
 #endif
+            if (back && Application.CanStreamedLevelBeLoaded(ModeSwitchButton.ExhibitScene))
+            {
+                UnityEngine.SceneManagement.SceneManager.LoadScene(ModeSwitchButton.ExhibitScene);
+                return;
+            }
             if (calibrate) StartCalibration();
             if (reset) ResetAll();
             if (cycle && _view != null) _view.CycleMode();
@@ -360,7 +378,7 @@ namespace HumanXR
                 body = sb.ToString().TrimEnd();
             }
 
-            string controls = platform != null ? platform.ControlsHint : "click: person button / structure   C calibrate  R reset  V mode  T next person  D debug";
+            string controls = platform != null ? platform.ControlsHint : "click: person button / structure   C calibrate  R reset  V mode  T next person  D debug  Esc exhibit";
             // Performance and tracking numbers are for debugging only: shown with the camera debug view.
             string footer = _debug
                 ? $"{_stats.Fps:F0} fps | pose {_stats.InferenceHz:F0} Hz, {_stats.InferenceMs:F0} ms | latency {_stats.LatencyMs:F0} ms | " +

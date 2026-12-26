@@ -13,6 +13,8 @@ namespace HumanXR
         public bool NextPerson;
         public bool ToggleDebug;
         public bool ToggleRecord;
+        /// <summary>Leave passthrough detection and go back to the hospital-room exhibit.</summary>
+        public bool ReturnToExhibit;
     }
 
     /// <summary>

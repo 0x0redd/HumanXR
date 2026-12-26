@@ -114,8 +114,9 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
 # Project-specific ignores
-# Embedded local tool checkout
+# Embedded local tool / reference checkouts
 /sculta/
+/New folder/
 
 # Raw 3D source datasets (processed runtime meshes are in Assets/HumanXR/Art/Anatomy/)
 /3d/

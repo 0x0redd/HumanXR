@@ -4,7 +4,10 @@
     "references": [
         "HumanXR.Runtime",
         "Oculus.VR",
-        "meta.xr.mrutilitykit"
+        "meta.xr.mrutilitykit",
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.XR.CoreUtils"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

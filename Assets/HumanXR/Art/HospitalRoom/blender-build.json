@@ -1,0 +1,104 @@
+{
+  "blend": "C:\\Users\\FERRA\\OneDrive\\Documents\\VR\\HumanXR\\Assets\\HumanXR\\Art\\HospitalRoom\\HospitalRoom.blend",
+  "fbx": "C:\\Users\\FERRA\\OneDrive\\Documents\\VR\\HumanXR\\Assets\\HumanXR\\Art\\HospitalRoom\\HospitalRoom.fbx",
+  "fbx_bytes": 109663708,
+  "object_count": 82,
+  "imported_pharmacy": [
+    {
+      "file": "patient_chair.glb",
+      "objects": [
+        "patient_chair"
+      ]
+    },
+    {
+      "file": "sink_cabinet.glb",
+      "objects": [
+        "sink_cabinet",
+        "sink_cabinet_door"
+      ]
+    },
+    {
+      "file": "iv_stand.glb",
+      "objects": [
+        "iv_stand",
+        "iv_stand_upper"
+      ]
+    },
+    {
+      "file": "digital_patient_scale.glb",
+      "objects": [
+        "digital_patient_scale",
+        "digital_patient_scale_height_rod"
+      ]
+    },
+    {
+      "file": "medicine_box_small.glb",
+      "objects": [
+        "medicine_box_small"
+      ]
+    },
+    {
+      "file": "shopping_basket.glb",
+      "objects": [
+        "shopping_basket",
+        "shopping_basket_handle_back",
+        "shopping_basket_handle_front"
+      ]
+    }
+  ],
+  "rendered": true,
+  "render_error": "",
+  "materials": [
+    "Bed",
+    "Ceiling_1",
+    "Ceiling_light",
+    "Chairs_tables_1",
+    "Door_mat",
+    "Door_mat.001",
+    "Doorway_1",
+    "Exit_sign",
+    "Floors_1",
+    "IV_Pole",
+    "IV_bag",
+    "KIT_Black",
+    "KIT_Black.001",
+    "KIT_Chrome",
+    "KIT_Chrome.001",
+    "KIT_Chrome.002",
+    "KIT_Chrome.003",
+    "KIT_DarkSteel",
+    "KIT_DarkSteel.001",
+    "KIT_DarkSteel.002",
+    "KIT_DarkSteel.003",
+    "KIT_Glass",
+    "KIT_Grey",
+    "KIT_Grey.001",
+    "KIT_Grey.002",
+    "KIT_Grey.003",
+    "KIT_Grey.004",
+    "KIT_Grey.005",
+    "KIT_LightBlue",
+    "KIT_LightBlue.001",
+    "KIT_LightBlue.002",
+    "KIT_Mint",
+    "KIT_Mint.001",
+    "KIT_Rubber",
+    "KIT_Rubber.001",
+    "KIT_Rubber.002",
+    "KIT_Rubber.003",
+    "KIT_Screen",
+    "KIT_Steel",
+    "KIT_Steel.001",
+    "KIT_White",
+    "KIT_White.001",
+    "KIT_White.002",
+    "KIT_White.003",
+    "KIT_White.004",
+    "Magazine",
+    "Phone_ExitSign",
+    "Plant",
+    "Walls_1",
+    "Wheel_chair",
+    "Window"
+  ]
+}
